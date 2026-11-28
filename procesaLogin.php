@@ -8,8 +8,6 @@
  </head>
  <body>
    <h1>Autentificacion de usuario</h1>
-
-
    <?php
        include('acceso.php');
        $correo = filter_input(INPUT_POST, 'fEmail');
@@ -17,16 +15,16 @@
        $sql = "Select password from usuarios where " . "email='" . $correo . "';";
 
 
-       #$resultado = $dp->query($sql);
-       #$row = $resultado->fetch_assoc();
-       #if($row['password'] == $contrasena){
+       $resultado = $dp->query($sql);
+       $row = $resultado->fetch_assoc();
+       if($row['password'] == $contrasena){
            echo '<h2> Saludos' . $correo . '</h2>';
            echo '<br><a href="index.html">Ir a inicio</a>';
-       #}else{
+       }else{
            echo '<h2>Usuario o contraseña incorrecta</h2>';
            echo '<br><a href="login.html">Ir a login</a>';
-       #}
-       #mysqli_close($dp);
+       }
+       mysqli_close($dp);
    ?>
    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
  </body>
